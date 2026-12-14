@@ -33,13 +33,32 @@ app.innerHTML = `
             border: 2px dashed #d2d5da;
             background: #f1f2f5;
         }
+
+        .active {
+            background: #ebfff6;
+            border-color: #24b373;
+        }
     </style>
 `;
 
-const init = () => {};
+const init = () => {
+  const dropzone = document.querySelector(".dropzone");
 
-console.log(document.createElement("div"));
-console.dir(document.createElement("div"));
+  dropzone.addEventListener("dragenter", (e) => {
+    // console.log(e, "dragenter");
+
+    e.target.classList.add("active");
+  });
+
+  dropzone.addEventListener("dragleave", (e) => {
+    // console.log(e, "dragleave");
+
+    e.target.classList.remove("active");
+  });
+};
+
+// console.log(document.createElement("div"));
+// console.dir(document.createElement("div"));
 if ("draggable" in document.createElement("div")) {
   init();
 }
