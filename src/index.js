@@ -4,7 +4,7 @@ const app = document.getElementById("app");
 app.innerHTML = `
     <h1>JavaScript HTML5 APIs</h1>
     <div class="uploader">
-        <div class="dragme" draggable="true"></div>
+        <div id="item-0" class="dragme" draggable="true"></div>
         <div class="dropzone">🎯 Drag Here!</div>
     </div>
 
@@ -42,7 +42,16 @@ app.innerHTML = `
 `;
 
 const init = () => {
+  const dragme = document.querySelector(".dragme");
   const dropzone = document.querySelector(".dropzone");
+
+  dragme.addEventListener("dragstart", (e) => {
+    // console.log(e.dataTransfer);
+    // console.log(e.target);
+    // console.log(e.target.id);
+
+    e.dataTransfer.setData("text/plain", e.target.id);
+  });
 
   dropzone.addEventListener("dragenter", (e) => {
     // console.log(e, "dragenter");
@@ -58,7 +67,7 @@ const init = () => {
 
   dropzone.addEventListener("dragover", (e) => {
     // console.log("Dragging...", e);
-    console.log("Dragging...");
+    // console.log("Dragging...");
     // console.log(e.dataTransfer);
 
     e.preventDefault();
@@ -73,6 +82,12 @@ const init = () => {
     e.stopPropagation();
 
     e.target.classList.remove("active");
+
+    console.log(e.dataTransfer.getData("text/plain"));
+
+    const id = e.dataTransfer.getData("text/plain");
+    const element = document.getElementById(id);
+    dropzone.append(element);
 
     console.log("Drop");
   });
