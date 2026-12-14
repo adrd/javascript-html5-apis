@@ -67,6 +67,15 @@ const init = () => {
     // e.dataTransfer.dropEffect = "link";
     e.dataTransfer.dropEffect = "copy";
   });
+
+  dropzone.addEventListener("drop", (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+
+    e.target.classList.remove("active");
+
+    console.log("Drop");
+  });
 };
 
 // console.log(document.createElement("div"));
