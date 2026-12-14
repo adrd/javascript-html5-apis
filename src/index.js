@@ -79,6 +79,9 @@ const init = () => {
 
     console.log("Drop");
   });
+
+  document.addEventListener("dragover", (e) => e.preventDefault());
+  document.addEventListener("drop", (e) => e.preventDefault());
 };
 
 // console.log(document.createElement("div"));
