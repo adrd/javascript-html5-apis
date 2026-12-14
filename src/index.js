@@ -5,6 +5,7 @@ app.innerHTML = `
     <h1>JavaScript HTML5 APIs</h1>
     <div class="uploader">
         <h2>Upload your files ✨</h2>
+        <p>Accepts only .png, .jpg, .svg</p>
         <div class="dropzone">📂 Drag to Upload</div>
     </div>
 
@@ -75,10 +76,23 @@ const init = () => {
     e.target.classList.remove("active");
 
     const { files } = e.dataTransfer;
-    console.log(files);
+    handleFileUpload(files);
 
     console.log("Drop");
   });
+
+  const isAllowedType = (file) => {
+    return ["image/png", "image/jpeg", "image/svg+xml"].includes(file.type);
+  };
+
+  const handleFileUpload = (files) => {
+    // console.log(files);
+    // console.log(Array.from(files).filter(isAllowedType));
+
+    const filesToUpload = [...files].filter(isAllowedType);
+
+    console.log(filesToUpload);
+  };
 
   document.addEventListener("dragover", (e) => e.preventDefault());
   document.addEventListener("drop", (e) => e.preventDefault());
