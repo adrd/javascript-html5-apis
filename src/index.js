@@ -7,6 +7,7 @@ app.innerHTML = `
         <h2>Upload your files ✨</h2>
         <p>Accepts only .png, .jpg, .svg</p>
         <div class="dropzone">📂 Drag to Upload</div>
+        <div class="list"></div>
     </div>
 
     <style>
@@ -44,6 +45,7 @@ app.innerHTML = `
 
 const init = () => {
   const dropzone = document.querySelector(".dropzone");
+  const list = document.querySelector(".list");
 
   dropzone.addEventListener("dragenter", (e) => {
     // console.log(e, "dragenter");
@@ -78,8 +80,36 @@ const init = () => {
     const { files } = e.dataTransfer;
     handleFileUpload(files);
 
-    console.log("Drop");
+    // console.log("Drop");
   });
+
+  const showFilePreview = (file) => {
+    const reader = new FileReader();
+    reader.readAsDataURL(file);
+
+    reader.addEventListener("load", (e) => {
+      //   console.log(e);
+      const div = document.createElement("div");
+
+      console.log(file);
+
+      div.innerHTML = `
+        <div style="display: flex;">
+            <img
+                src="${e.target.result}"
+                alt="${file.name}"
+                style="width: 20px; margin-right: 10px;"
+            />
+            <p>${file.name} <span>${file.size} bytes</span></p>
+        </div>
+      `;
+
+      list.append(div);
+    });
+
+    console.log(reader);
+    console.log(list, file);
+  };
 
   const isAllowedType = (file) => {
     return ["image/png", "image/jpeg", "image/svg+xml"].includes(file.type);
@@ -91,7 +121,7 @@ const init = () => {
 
     const filesToUpload = [...files].filter(isAllowedType);
 
-    console.log(filesToUpload);
+    filesToUpload.forEach(showFilePreview);
   };
 
   document.addEventListener("dragover", (e) => e.preventDefault());
