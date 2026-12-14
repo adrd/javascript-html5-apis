@@ -55,6 +55,18 @@ const init = () => {
 
     e.target.classList.remove("active");
   });
+
+  dropzone.addEventListener("dragover", (e) => {
+    // console.log("Dragging...", e);
+    console.log("Dragging...");
+    // console.log(e.dataTransfer);
+
+    e.preventDefault();
+
+    // e.dataTransfer.dropEffect = "move";
+    // e.dataTransfer.dropEffect = "link";
+    e.dataTransfer.dropEffect = "copy";
+  });
 };
 
 // console.log(document.createElement("div"));
