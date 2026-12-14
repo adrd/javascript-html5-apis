@@ -91,7 +91,7 @@ const init = () => {
       //   console.log(e);
       const div = document.createElement("div");
 
-      console.log(file);
+      //   console.log(file);
 
       div.innerHTML = `
         <div style="display: flex;">
@@ -107,8 +107,18 @@ const init = () => {
       list.append(div);
     });
 
-    console.log(reader);
-    console.log(list, file);
+    // console.log(reader);
+    // console.log(list, file);
+  };
+
+  const uploadFiles = (files) => {
+    const form = new FormData();
+
+    [...files].forEach((file) => form.append(file.name, file));
+
+    // console.log(form);
+    // console.log(form.entries());
+    console.log([...form.entries()]);
   };
 
   const isAllowedType = (file) => {
@@ -122,6 +132,8 @@ const init = () => {
     const filesToUpload = [...files].filter(isAllowedType);
 
     filesToUpload.forEach(showFilePreview);
+
+    uploadFiles(filesToUpload);
   };
 
   document.addEventListener("dragover", (e) => e.preventDefault());
