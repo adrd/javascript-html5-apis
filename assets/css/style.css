@@ -97,3 +97,16 @@ body {
   border-radius: 3px;
   margin-bottom: 10px;
 }
+
+.player__controls {
+  display: flex;
+  align-items: center;
+}
+
+.player__play .player__stop {
+  cursor: pointer;
+  outline: 0;
+  border: 0;
+  padding: 0;
+  background: transparent;
+}

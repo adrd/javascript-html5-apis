@@ -1,6 +1,10 @@
 import "../assets/css/style.css";
 import autumnMp4 from "../assets/media/autumn.mp4";
 
+import playIcon from "../assets/img/icons/play.svg";
+import pauseIcon from "../assets/img/icons/pause.svg";
+import stopIcon from "../assets/img/icons/stop.svg";
+
 const app = document.getElementById("app");
 app.innerHTML = `
     <h1>JavaScript HTML5 APIs</h1>
@@ -13,25 +17,41 @@ app.innerHTML = `
           <a href="${autumnMp4}">Download this video</a> instead.
         </p>
       </video>
+
+      <div class="player__controls">
+        <button type="button" class="player__play" aria-label="Play Pause">
+          <img src="${playIcon}" alt="Play Pause Icon">
+        </button>
+        <button type="button" class="player__stop" aria-label="Stop">
+          <img src="${stopIcon}" alt="Stop Icon">
+        </button>
+      </div>
     </div>
 `;
 
 const player = document.querySelector(".player");
+const play = player.querySelector(".player__play");
+const playImg = play.querySelector("img");
+const stop = player.querySelector(".player__stop");
 const media = player.querySelector(".media");
 
-media.addEventListener("durationchange", (e) => console.log(e.target));
-media.addEventListener("durationchange", (e) => console.dir(e.target));
-media.addEventListener("durationchange", (e) => console.log(e.target.duration));
+const toggleMediaStatus = () => {
+  // console.log(media);
 
-media.addEventListener("canplay", () => console.log("Ready!"));
+  if (media.paused) {
+    media.play();
+    playImg.src = pauseIcon;
+  } else {
+    media.pause();
+    playImg.src = playIcon;
+  }
+};
 
-media.addEventListener("canplaythrough", () =>
-  console.log("Can Play Through!"),
-);
+const stopMedia = () => {
+  media.pause();
+  media.currentTime = 0;
+  playImg.src = playIcon;
+};
 
-media.addEventListener("timeupdate", (e) => console.log(e.target.currentTime));
-
-media.addEventListener("play", (e) => console.log("Play", !e.target.paused));
-media.addEventListener("playing", () => console.log("Playing"));
-media.addEventListener("pause", (e) => console.log("Pause", e.target.paused));
-media.addEventListener("ended", () => console.log("Ended"));
+play.addEventListener("click", toggleMediaStatus);
+stop.addEventListener("click", stopMedia);
