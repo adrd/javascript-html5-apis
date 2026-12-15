@@ -22,11 +22,20 @@ const init = async () => {
     }
   }
 
-  const notification = notify("🔊 Now Playing", "ABBA - Move On");
+  const showNotification = () => {
+    const notification = notify("🔊 Now Playing", "ABBA - Move On");
 
-  if (notification) {
-    console.log("Notifications are active!");
-  }
+    if (notification) {
+      console.log("Notifications are active!");
+
+      notification.addEventListener("click", (e) => {
+        window.parent.focus(); // focus tab after notification click
+        e.target.close(); // close notification window explicit
+      });
+    }
+  };
+
+  setTimeout(showNotification, 2000);
 };
 
 const notify = (title, body) => {
