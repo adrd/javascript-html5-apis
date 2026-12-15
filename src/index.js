@@ -6,6 +6,7 @@ app.innerHTML = `
     <div class="uploader">
         <h2>Upload your files ✨</h2>
         <p>Accepts only .png, .jpg, .svg</p>
+        <input type="file" class="files" accept="image/*" multiple/>
         <div class="dropzone">📂 Drag to Upload</div>
         <div class="list"></div>
     </div>
@@ -45,6 +46,7 @@ app.innerHTML = `
 
 const init = () => {
   const dropzone = document.querySelector(".dropzone");
+  const files = document.querySelector(".files");
   const list = document.querySelector(".list");
 
   dropzone.addEventListener("dragenter", (e) => {
@@ -81,6 +83,16 @@ const init = () => {
     handleFileUpload(files);
 
     // console.log("Drop");
+  });
+
+  files.addEventListener("change", (e) => {
+    console.log("input type='files' handle change event");
+
+    const { files } = e.target;
+
+    handleFileUpload(files);
+
+    console.log(e, files);
   });
 
   const showFilePreview = (file) => {
