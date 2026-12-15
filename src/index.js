@@ -111,21 +111,29 @@ const init = () => {
     // console.log(list, file);
   };
 
-  const uploadFiles = (files) => {
+  const uploadFiles = async (files) => {
     const form = new FormData();
 
     [...files].forEach((file) => form.append(file.name, file));
 
     // console.log(form);
     // console.log(form.entries());
-    console.log([...form.entries()]);
+    // console.log([...form.entries()]);
+
+    // https://glitch.com/edit/#!/dragdropfiles
+    const request = await fetch("//dragdropfiles.glitch.me/upload", {
+      method: "POST",
+      body: form,
+    });
+
+    return await request.json();
   };
 
   const isAllowedType = (file) => {
     return ["image/png", "image/jpeg", "image/svg+xml"].includes(file.type);
   };
 
-  const handleFileUpload = (files) => {
+  const handleFileUpload = async (files) => {
     // console.log(files);
     // console.log(Array.from(files).filter(isAllowedType));
 
@@ -133,7 +141,13 @@ const init = () => {
 
     filesToUpload.forEach(showFilePreview);
 
-    uploadFiles(filesToUpload);
+    const uploaded = await uploadFiles(filesToUpload);
+
+    if (uploaded) {
+      for (const image in uploaded.images) {
+        console.log(image);
+      }
+    }
   };
 
   document.addEventListener("dragover", (e) => e.preventDefault());
