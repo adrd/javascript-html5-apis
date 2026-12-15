@@ -6,7 +6,7 @@ app.innerHTML = `
     <h1>JavaScript HTML5 APIs</h1>
 
     <div class="player">
-      <video>
+      <video controls>
         <source src="${autumnMp4}" type="video/mp4">
         <p>
           HTML5 Video is not supported.
