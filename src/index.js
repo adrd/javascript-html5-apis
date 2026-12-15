@@ -21,6 +21,17 @@ const init = async () => {
       console.log("Permission was not granted or denied!");
     }
   }
+
+  const notification = notify("🔊 Now Playing", "ABBA - Move On");
+
+  console.log(notification);
+};
+
+const notify = (title, body) => {
+  return new Notification(title, {
+    body,
+    icon: "https://i.imgur.com/2Qs6HQp.png",
+  });
 };
 
 if ("Notification" in window) {
