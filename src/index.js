@@ -24,14 +24,20 @@ const init = async () => {
 
   const notification = notify("🔊 Now Playing", "ABBA - Move On");
 
-  console.log(notification);
+  if (notification) {
+    console.log("Notifications are active!");
+  }
 };
 
 const notify = (title, body) => {
-  return new Notification(title, {
-    body,
-    icon: "https://i.imgur.com/2Qs6HQp.png",
-  });
+  if (Notification.permission === "granted") {
+    return new Notification(title, {
+      body,
+      icon: "https://i.imgur.com/2Qs6HQp.png",
+    });
+  }
+
+  return null;
 };
 
 if ("Notification" in window) {
