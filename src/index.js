@@ -7,6 +7,7 @@ import stopIcon from "../assets/img/icons/stop.svg";
 import volumeIcon from "../assets/img/icons/volume.svg";
 import volumeMuteIcon from "../assets/img/icons/volume-mute.svg";
 import pipIcon from "../assets/img/icons/popup.svg";
+import fullscreenIcon from "../assets/img/icons/fullscreen.svg";
 
 const app = document.getElementById("app");
 app.innerHTML = `
@@ -34,6 +35,10 @@ app.innerHTML = `
           <input type="range" class="player__timeline" min="0" max="100" value="0">
           <span class="player__duration"></span>
         </div>
+
+        <button type="button" class="player__fullscreen" aria-label="Fullscreen">
+          <img src="${fullscreenIcon}" alt="Fullscreen Icon">
+        </button>
 
         <button type="button" class="player__pip" aria-label="Picture-in-Picture">
           <img src="${pipIcon}" alt="Picture-in-Picture Icon">
@@ -200,7 +205,7 @@ const initPageVisibility = () => {
 
     switch (visibilityState) {
       case "hidden": {
-        console.log("Document is hidden!");
+        // console.log("Document is hidden!");
 
         const isPlaying = !media.paused;
 
@@ -214,7 +219,7 @@ const initPageVisibility = () => {
         break;
       }
       case "visible": {
-        console.log("Document is visible!");
+        // console.log("Document is visible!");
 
         if (wasPlaying) {
           toggleMediaStatus();
@@ -231,4 +236,13 @@ const initPageVisibility = () => {
 // check if visibilityState is enabled
 if ("visibilityState" in document) {
   initPageVisibility();
+}
+
+const initFullscreen = () => {
+  console.log("Fullscreen mode enabled!");
+};
+
+// check if fullscreen mode is enabled
+if (document.fullscreenEnabled) {
+  initFullscreen();
 }
