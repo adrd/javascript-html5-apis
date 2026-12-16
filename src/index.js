@@ -25,6 +25,10 @@ app.innerHTML = `
         <button type="button" class="player__stop" aria-label="Stop">
           <img src="${stopIcon}" alt="Stop Icon">
         </button>
+
+        <div class="player__progress"> 
+          <input type="range" class="player__timeline" min="0" max="100" value="0">
+        </div>
       </div>
     </div>
 `;
@@ -34,6 +38,7 @@ const play = player.querySelector(".player__play");
 const playImg = play.querySelector("img");
 const stop = player.querySelector(".player__stop");
 const media = player.querySelector(".media");
+const timeline = player.querySelector(".player__timeline");
 
 const toggleMediaStatus = () => {
   // console.log(media);
@@ -53,5 +58,17 @@ const stopMedia = () => {
   playImg.src = playIcon;
 };
 
+const setDuration = (e) => {
+  // console.log(e.target);
+  // console.log(e.target.currentTime / e.target.duration);
+
+  const progress = (e.target.currentTime / e.target.duration) * 100;
+  // console.log(progress);
+
+  timeline.value = progress;
+};
+
 play.addEventListener("click", toggleMediaStatus);
 stop.addEventListener("click", stopMedia);
+
+media.addEventListener("timeupdate", setDuration);
