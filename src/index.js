@@ -33,7 +33,7 @@ const init = () => {
     const player = players[0];
     // console.log(player);
 
-    history.pushState(player, "", player.id);
+    history.replaceState(player, "", player.id);
   }
 };
 
