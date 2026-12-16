@@ -186,6 +186,8 @@ if ("pictureInPictureEnabled" in document) {
   initPictureInPicture();
 }
 
+let wasPlaying;
+
 const initPageVisibility = () => {
   // console.log(document.visibilityState);
 
@@ -199,10 +201,25 @@ const initPageVisibility = () => {
     switch (visibilityState) {
       case "hidden": {
         console.log("Document is hidden!");
+
+        const isPlaying = !media.paused;
+
+        if (isPlaying) {
+          wasPlaying = true;
+          toggleMediaStatus();
+        } else {
+          wasPlaying = false;
+        }
+
         break;
       }
       case "visible": {
         console.log("Document is visible!");
+
+        if (wasPlaying) {
+          toggleMediaStatus();
+        }
+
         break;
       }
     }
