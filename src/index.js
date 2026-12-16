@@ -253,6 +253,16 @@ const initFullscreen = () => {
       console.warn(error);
     }
   });
+
+  document.addEventListener("fullscreenchange", () => {
+    // console.log("Fullscreen mode!");
+
+    if (document.fullscreenElement !== null) {
+      console.log("Entered fullscreen mode!");
+    } else {
+      console.log("Exited fullscreen mode!");
+    }
+  });
 };
 
 // check if fullscreen mode is enabled
