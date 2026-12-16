@@ -63,8 +63,8 @@ const stopMedia = () => {
 };
 
 const getTime = (duration) => {
-  console.log(duration);
-  console.log(duration.toFixed());
+  // console.log(duration);
+  // console.log(duration.toFixed());
 
   const time = parseInt(duration.toFixed(), 10);
 
@@ -98,9 +98,24 @@ const setDuration = (e) => {
   duration.innerText = `${currentDuration} / ${totalDuration}`;
 };
 
+const skipToPosition = (e) => {
+  console.log(e.target.value);
+  console.log(parseInt(e.target.value, 10));
+  console.log(parseInt(e.target.value, 10) / 100);
+
+  const position = parseInt(e.target.value, 10) / 100;
+
+  console.log(media.duration, position);
+  console.log(media.duration * position);
+
+  media.currentTime = media.duration * position;
+};
+
 play.addEventListener("click", toggleMediaStatus);
 stop.addEventListener("click", stopMedia);
 
 media.addEventListener("durationchange", setInitialDuration);
 media.addEventListener("timeupdate", setDuration);
 media.addEventListener("ended", stopMedia);
+
+timeline.addEventListener("input", skipToPosition);
