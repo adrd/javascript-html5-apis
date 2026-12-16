@@ -4,6 +4,8 @@ import autumnMp4 from "../assets/media/autumn.mp4";
 import playIcon from "../assets/img/icons/play.svg";
 import pauseIcon from "../assets/img/icons/pause.svg";
 import stopIcon from "../assets/img/icons/stop.svg";
+import volumeIcon from "../assets/img/icons/volume.svg";
+import volumeMuteIcon from "../assets/img/icons/volume-mute.svg";
 
 const app = document.getElementById("app");
 app.innerHTML = `
@@ -30,6 +32,11 @@ app.innerHTML = `
           <input type="range" class="player__timeline" min="0" max="100" value="0">
           <span class="player__duration"></span>
         </div>
+
+        <div class="player__sound">
+          <img src="${volumeIcon}" class="player__mute" alt="Volume Icon">
+          <input type="range" class="player__volume" min="0" max="100" value="100">
+        </div>
       </div>
     </div>
 `;
@@ -41,6 +48,8 @@ const stop = player.querySelector(".player__stop");
 const media = player.querySelector(".media");
 const timeline = player.querySelector(".player__timeline");
 const duration = player.querySelector(".player__duration");
+const volume = player.querySelector(".player__volume");
+const volumeToggle = player.querySelector(".player__mute");
 
 let totalDuration;
 
@@ -99,16 +108,37 @@ const setDuration = (e) => {
 };
 
 const skipToPosition = (e) => {
-  console.log(e.target.value);
-  console.log(parseInt(e.target.value, 10));
-  console.log(parseInt(e.target.value, 10) / 100);
+  // console.log(e.target.value);
+  // console.log(parseInt(e.target.value, 10));
+  // console.log(parseInt(e.target.value, 10) / 100);
 
   const position = parseInt(e.target.value, 10) / 100;
 
-  console.log(media.duration, position);
-  console.log(media.duration * position);
+  // console.log(media.duration, position);
+  // console.log(media.duration * position);
 
   media.currentTime = media.duration * position;
+};
+
+const setVolume = (e) => {
+  const position = parseInt(e.target.value, 10) / 100;
+  // console.log(position);
+
+  media.volume = position;
+  // console.log(media.volume);
+
+  volumeToggle.src = media.volume > 0 ? volumeIcon : volumeMuteIcon;
+};
+
+const toggleVolume = () => {
+  const isMuted = media.volume === 0;
+  // console.log(media.volume);
+  volumeToggle.src = isMuted ? volumeIcon : volumeMuteIcon;
+
+  volume.value = isMuted ? 100 : 0;
+
+  volume.dispatchEvent(new Event("input"));
+  // media.volume = isMuted ? 1 : 0;
 };
 
 play.addEventListener("click", toggleMediaStatus);
@@ -119,3 +149,6 @@ media.addEventListener("timeupdate", setDuration);
 media.addEventListener("ended", stopMedia);
 
 timeline.addEventListener("input", skipToPosition);
+
+volume.addEventListener("input", setVolume);
+volumeToggle.addEventListener("click", toggleVolume);
