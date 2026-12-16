@@ -108,6 +108,10 @@ body {
   display: flex;
 }
 
+.player__duration {
+  width: 100px;
+}
+
 input[type="range"] {
   -webkit-appearance: none;
   appearance: none;

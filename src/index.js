@@ -28,6 +28,7 @@ app.innerHTML = `
 
         <div class="player__progress"> 
           <input type="range" class="player__timeline" min="0" max="100" value="0">
+          <span class="player__duration"></span>
         </div>
       </div>
     </div>
@@ -39,6 +40,9 @@ const playImg = play.querySelector("img");
 const stop = player.querySelector(".player__stop");
 const media = player.querySelector(".media");
 const timeline = player.querySelector(".player__timeline");
+const duration = player.querySelector(".player__duration");
+
+let totalDuration;
 
 const toggleMediaStatus = () => {
   // console.log(media);
@@ -58,17 +62,45 @@ const stopMedia = () => {
   playImg.src = playIcon;
 };
 
+const getTime = (duration) => {
+  console.log(duration);
+  console.log(duration.toFixed());
+
+  const time = parseInt(duration.toFixed(), 10);
+
+  // console.log(time / 60);
+
+  const minutes = `${parseInt(time / 60)}`.padStart(2, 0);
+  const seconds = `${time % 60}`.padStart(2, 0);
+
+  return `${minutes}:${seconds}`;
+};
+
+const setInitialDuration = (e) => {
+  console.log(getTime(e.target.duration));
+
+  totalDuration = getTime(e.target.duration);
+
+  duration.innerText = `00:00 / ${totalDuration}`;
+};
+
 const setDuration = (e) => {
   // console.log(e.target);
   // console.log(e.target.currentTime / e.target.duration);
+
+  const currentDuration = getTime(e.target.currentTime);
 
   const progress = (e.target.currentTime / e.target.duration) * 100;
   // console.log(progress);
 
   timeline.value = progress;
+
+  duration.innerText = `${currentDuration} / ${totalDuration}`;
 };
 
 play.addEventListener("click", toggleMediaStatus);
 stop.addEventListener("click", stopMedia);
 
+media.addEventListener("durationchange", setInitialDuration);
 media.addEventListener("timeupdate", setDuration);
+media.addEventListener("ended", stopMedia);
