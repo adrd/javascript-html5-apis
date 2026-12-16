@@ -15,9 +15,9 @@ app.innerHTML = `
 
     <div class="player">
 
-      <audio class="media" controls>
+      <!--<audio class="media" controls>
         <source src="${autumnMp3}" type="audio/mpeg">
-      </audio>
+      </audio>-->
 
       <!--<video class="media" controls>
         <source src="${autumnMp4}" type="video/mp4">
@@ -56,7 +56,10 @@ const player = document.querySelector(".player");
 const play = player.querySelector(".player__play");
 const playImg = play.querySelector("img");
 const stop = player.querySelector(".player__stop");
-const media = player.querySelector(".media");
+
+const media = new Audio(autumnMp3);
+console.log(media); // document.createElement('audio')
+
 const timeline = player.querySelector(".player__timeline");
 const duration = player.querySelector(".player__duration");
 const volume = player.querySelector(".player__volume");
