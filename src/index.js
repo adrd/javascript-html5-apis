@@ -238,8 +238,23 @@ if ("visibilityState" in document) {
   initPageVisibility();
 }
 
+const fullscreen = player.querySelector(".player__fullscreen");
+
 const initFullscreen = () => {
-  console.log("Fullscreen mode enabled!");
+  // console.log("Fullscreen mode enabled!");
+  // console.log(fullscreen);
+
+  fullscreen.addEventListener("click", async () => {
+    try {
+      console.log(document.fullscreenElement);
+
+      await document.documentElement.requestFullscreen();
+
+      console.log(document.fullscreenElement);
+    } catch (error) {
+      console.warn(error);
+    }
+  });
 };
 
 // check if fullscreen mode is enabled
