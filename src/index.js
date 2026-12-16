@@ -189,7 +189,26 @@ if ("pictureInPictureEnabled" in document) {
 const initPageVisibility = () => {
   // console.log(document.visibilityState);
 
-  setInterval(() => console.log(document.visibilityState), 1000);
+  const handleVisibilityChange = (e) => {
+    // console.log(document.visibilityState);
+    // console.log(e.target.visibilityState);
+
+    const { visibilityState } = e.target;
+    // console.log(visibilityState);
+
+    switch (visibilityState) {
+      case "hidden": {
+        console.log("Document is hidden!");
+        break;
+      }
+      case "visible": {
+        console.log("Document is visible!");
+        break;
+      }
+    }
+  };
+
+  document.addEventListener("visibilitychange", handleVisibilityChange);
 };
 
 // check if visibilityState is enabled
