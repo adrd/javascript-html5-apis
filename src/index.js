@@ -6,6 +6,7 @@ import pauseIcon from "../assets/img/icons/pause.svg";
 import stopIcon from "../assets/img/icons/stop.svg";
 import volumeIcon from "../assets/img/icons/volume.svg";
 import volumeMuteIcon from "../assets/img/icons/volume-mute.svg";
+import pipIcon from "../assets/img/icons/popup.svg";
 
 const app = document.getElementById("app");
 app.innerHTML = `
@@ -33,6 +34,10 @@ app.innerHTML = `
           <span class="player__duration"></span>
         </div>
 
+        <button type="button" class="player__pip" aria-label="Picture-in-Picture">
+          <img src="${pipIcon}" alt="Picture-in-Picture Icon">
+        </button>
+
         <div class="player__sound">
           <img src="${volumeIcon}" class="player__mute" alt="Volume Icon">
           <input type="range" class="player__volume" min="0" max="100" value="100">
@@ -50,6 +55,7 @@ const timeline = player.querySelector(".player__timeline");
 const duration = player.querySelector(".player__duration");
 const volume = player.querySelector(".player__volume");
 const volumeToggle = player.querySelector(".player__mute");
+const pip = player.querySelector(".player__pip");
 
 let totalDuration;
 
@@ -86,7 +92,7 @@ const getTime = (duration) => {
 };
 
 const setInitialDuration = (e) => {
-  console.log(getTime(e.target.duration));
+  // console.log(getTime(e.target.duration));
 
   totalDuration = getTime(e.target.duration);
 
@@ -152,3 +158,27 @@ timeline.addEventListener("input", skipToPosition);
 
 volume.addEventListener("input", setVolume);
 volumeToggle.addEventListener("click", toggleVolume);
+
+const initPictureInPicture = () => {
+  pip.addEventListener("click", () => {
+    if (!document.pictureInPictureElement) {
+      // console.log(document.pictureInPictureElement);
+      media.requestPictureInPicture();
+    } else {
+      document.exitPictureInPicture();
+    }
+  });
+
+  media.addEventListener("enterpictureinpicture", () => {
+    console.log("Entered PiP");
+  });
+
+  media.addEventListener("leavepictureinpicture", () => {
+    console.log("Left PiP");
+  });
+};
+
+// check if pictureInPictureEnabled is enabled
+if ("pictureInPictureEnabled" in document) {
+  initPictureInPicture();
+}
