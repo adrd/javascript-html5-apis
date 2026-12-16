@@ -246,11 +246,9 @@ const initFullscreen = () => {
 
   fullscreen.addEventListener("click", async () => {
     try {
-      console.log(document.fullscreenElement);
-
-      await document.documentElement.requestFullscreen();
-
-      console.log(document.fullscreenElement);
+      if (document.fullscreenElement === null) {
+        await media.requestFullscreen();
+      }
     } catch (error) {
       console.warn(error);
     }
