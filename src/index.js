@@ -15,7 +15,7 @@ app.innerHTML = `
 
     <div class="player">
 
-      <video class="media" controls>
+      <video class="media">
         <source src="${autumnMp4}" type="video/mp4">
         <p>
           HTML5 Video is not supported.
@@ -252,6 +252,14 @@ const initFullscreen = () => {
     } catch (error) {
       console.warn(error);
     }
+
+    setTimeout(() => {
+      console.log("trying...");
+
+      if (document.fullscreenElement !== null) {
+        document.exitFullscreen();
+      }
+    }, 2500);
   });
 
   document.addEventListener("fullscreenchange", () => {
