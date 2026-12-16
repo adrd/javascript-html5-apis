@@ -1,4 +1,5 @@
 import "../assets/css/style.css";
+import autumnMp3 from "../assets/media/autumn.mp3";
 import autumnMp4 from "../assets/media/autumn.mp4";
 
 import playIcon from "../assets/img/icons/play.svg";
@@ -13,13 +14,18 @@ app.innerHTML = `
     <h1>JavaScript HTML5 APIs</h1>
 
     <div class="player">
-      <video class="media" controls>
+
+      <audio class="media" controls>
+        <source src="${autumnMp3}" type="audio/mpeg">
+      </audio>
+
+      <!--<video class="media" controls>
         <source src="${autumnMp4}" type="video/mp4">
         <p>
           HTML5 Video is not supported.
           <a href="${autumnMp4}">Download this video</a> instead.
         </p>
-      </video>
+      </video>-->
 
       <div class="player__controls">
         <button type="button" class="player__play" aria-label="Play Pause">
