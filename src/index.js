@@ -1,12 +1,5 @@
 import "../assets/css/style.css";
 
-const app = document.getElementById("app");
-app.innerHTML = `
-  <h1>JavaScript HTML5 APIs</h1>
-
-  <div class="info"></div>
-`;
-
 const players = [
   {
     id: "x90pl1",
@@ -30,7 +23,19 @@ const players = [
   },
 ];
 
+const app = document.getElementById("app");
+app.innerHTML = `
+  <h1>JavaScript HTML5 APIs</h1>
+  <nav class="links">
+    ${players.map((player) => `<a href="/${player.id}">${player.name}</a>`)} 
+  </nav>
+  <div class="info"></div>
+`;
+
 const info = document.querySelector(".info");
+// const links = document.querySelectorAll(".links a");
+const links = [...document.querySelectorAll(".links a")];
+console.log(links);
 
 const render = (state) => {
   info.innerHTML = `
@@ -51,6 +56,23 @@ const init = () => {
     render(player);
   }
 };
+
+links.forEach((link) => {
+  link.addEventListener("click", (e) => {
+    e.preventDefault();
+    // console.log(e.target);
+
+    const id = e.target.getAttribute("href").substring(1);
+    // console.log(id);
+
+    const player = players.find((player) => player.id === id);
+    // console.log(player);
+
+    history.pushState(player, "", player.id);
+
+    render(player);
+  });
+});
 
 if (window.history && window.history.pushState) {
   init();
