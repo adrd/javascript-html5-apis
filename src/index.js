@@ -54,7 +54,17 @@ const init = () => {
     history.replaceState(player, "", player.id);
 
     render(player);
+
+    return;
   }
+
+  // ids
+  const id = location.pathname.substring(1);
+  const player = players.find((player) => player.id === id);
+
+  // history.pushState(player, "", player.id);
+
+  render(player);
 };
 
 links.forEach((link) => {
