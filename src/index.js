@@ -10,6 +10,8 @@ app.innerHTML = `
     Your browser doesn't support canvas!
   </canvas>
 
+  <button type="button" class="save">Save</button>
+
   <style>
     canvas {
       background: #fff
@@ -95,6 +97,19 @@ const init = () => {
 
     window.requestAnimationFrame(render);
   })();
+
+  const save = document.querySelector(".save");
+
+  save.addEventListener("click", () => {
+    // console.log(canvas.toDataURL());
+
+    const a = document.createElement("a");
+    a.href = canvas.toDataURL();
+    a.innerText = "Download";
+    a.setAttribute("download", "canvas-drawing");
+
+    app.append(a);
+  });
 };
 
 if (window.HTMLCanvasElement) {
