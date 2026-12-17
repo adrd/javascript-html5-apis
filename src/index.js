@@ -60,6 +60,26 @@ const init = () => {
 
   copy.addEventListener("click", copyToClipboard);
   paste.addEventListener("click", pasteToClipboard);
+
+  document.addEventListener("copy", (e) => {
+    console.log("copy raised", e);
+
+    e.preventDefault();
+
+    e.clipboardData.setData(
+      "text/plain",
+      e.target.innerText.replace("Pizza", "Burger"),
+    );
+  });
+
+  document.addEventListener("paste", (e) => {
+    console.log("paste raised", e);
+
+    e.preventDefault();
+
+    const text = e.clipboardData.getData("text/plain");
+    destination.innerText = text;
+  });
 };
 
 if ("clipboard" in window.navigator) {
