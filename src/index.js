@@ -79,6 +79,10 @@ const init = () => {
     state = { ...state, drawing: false };
   });
 
+  canvas.addEventListener("dblclick", () => {
+    context.clearRect(0, 0, canvas.width, canvas.height);
+  });
+
   (function render() {
     if (state.drawing) {
       context.beginPath();
