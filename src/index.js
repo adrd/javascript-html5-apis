@@ -11,6 +11,8 @@ app.innerHTML = `
   <button type="button" class="copy">Copy</button>
   <button type="button" class="paste">Paste</button>
 
+  <div class="destination"></div>
+
   <style>
     .source{
       background: #15181e;
@@ -29,18 +31,35 @@ app.innerHTML = `
 const init = () => {
   console.log("Clipboard API!");
 
+  const source = document.querySelector(".source");
+  const destination = document.querySelector(".destination");
+
   const copy = document.querySelector(".copy");
+  const paste = document.querySelector(".paste");
 
   const copyToClipboard = async () => {
     try {
-      await navigator.clipboard.writeText("Hello Async Await Clipboard!!!");
+      await navigator.clipboard.writeText(source.innerText);
       console.log("Copied!");
     } catch (error) {
       console.log("Failed to copy!", error);
     }
   };
 
+  const pasteToClipboard = async () => {
+    try {
+      const text = await navigator.clipboard.readText();
+
+      console.log(`Paste... ${text}`);
+
+      destination.innerText = text;
+    } catch (error) {
+      console.log("Failed to paste!", error);
+    }
+  };
+
   copy.addEventListener("click", copyToClipboard);
+  paste.addEventListener("click", pasteToClipboard);
 };
 
 if ("clipboard" in window.navigator) {
