@@ -5,7 +5,18 @@ app.innerHTML = `<h1>JavaScript HTML5 APIs</h1>`;
 
 const ls = window.localStorage;
 
-ls.setItem("cookies", "true");
+const setValue = (key, value) => {
+  ls.setItem(key, JSON.stringify(value));
+};
 
-console.log(ls.getItem("cookies") === true);
-console.log(ls.getItem("cookies") === "true");
+const getValue = (key) => {
+  return JSON.parse(ls.getItem(key));
+};
+
+// setValue("cookies", {});
+// setValue("cookies", []);
+// setValue("cookies", { name: "Todd Motto", age: 30 });
+setValue("cookies", true);
+
+const choice = getValue("cookies");
+console.log(choice);
