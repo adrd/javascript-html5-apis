@@ -48,17 +48,20 @@ const render = (state) => {
   `;
 };
 
+const pushDefaultState = () => {
+  const player = players[0];
+  // console.log(player);
+
+  history.replaceState(player, "", player.id);
+
+  render(player);
+};
+
 const init = () => {
   console.log("history api!");
 
   if (location.pathname === "/") {
-    const player = players[0];
-    // console.log(player);
-
-    history.replaceState(player, "", player.id);
-
-    render(player);
-
+    pushDefaultState();
     return;
   }
 
@@ -92,6 +95,19 @@ links.forEach((link) => {
 
     render(player);
   });
+});
+
+window.addEventListener("popstate", (e) => {
+  // console.log("popstate 1", e.state);
+
+  if (!e.state) {
+    pushDefaultState();
+    return;
+  }
+
+  console.log("popstate 2", e.state);
+  const player = e.state;
+  render(player);
 });
 
 if (window.history && window.history.pushState) {
