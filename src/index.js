@@ -1,7 +1,11 @@
 import "../assets/css/style.css";
 
 const app = document.getElementById("app");
-app.innerHTML = `<h1>JavaScript HTML5 APIs</h1>`;
+app.innerHTML = `
+  <h1>JavaScript HTML5 APIs</h1>
+
+  <div class="info"></div>
+`;
 
 const players = [
   {
@@ -26,6 +30,15 @@ const players = [
   },
 ];
 
+const info = document.querySelector(".info");
+
+const render = (state) => {
+  info.innerHTML = `
+    <h3>${state.name}</h3>
+    <p>${state.bio}</p>
+  `;
+};
+
 const init = () => {
   console.log("history api!");
 
@@ -34,6 +47,8 @@ const init = () => {
     // console.log(player);
 
     history.replaceState(player, "", player.id);
+
+    render(player);
   }
 };
 
