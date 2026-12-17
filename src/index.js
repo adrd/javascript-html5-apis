@@ -30,12 +30,16 @@ app.innerHTML = `
     ${players.map((player) => `<a href="/${player.id}">${player.name}</a>`)} 
   </nav>
   <div class="info"></div>
+  <button type="button" class="back">Back</button>
+  <button type="button" class="forward">Forward</button>
 `;
 
 const info = document.querySelector(".info");
 // const links = document.querySelectorAll(".links a");
 const links = [...document.querySelectorAll(".links a")];
 console.log(links);
+const back = document.querySelector(".back");
+const forward = document.querySelector(".forward");
 
 const render = (state) => {
   info.innerHTML = `
@@ -66,6 +70,12 @@ const init = () => {
 
   render(player);
 };
+
+// back.addEventListener("click", () => history.back());
+// forward.addEventListener("click", () => history.forward());
+
+back.addEventListener("click", () => history.go(-1));
+forward.addEventListener("click", () => history.go(1));
 
 links.forEach((link) => {
   link.addEventListener("click", (e) => {
