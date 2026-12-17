@@ -1,5 +1,13 @@
 import "../assets/css/style.css";
 
+import { storage } from "./storage";
+
+const ls = storage("local");
+const ss = storage("session");
+
+console.log(ls);
+console.log(ss);
+
 const app = document.getElementById("app");
 app.innerHTML = `
   <h1>JavaScript HTML5 APIs</h1>
@@ -11,41 +19,33 @@ app.innerHTML = `
   </div>
 `;
 
-const cookie = document.querySelector("[data-cookie]");
-const accept = cookie.querySelector("[data-cookie-accept]");
-const reject = cookie.querySelector("[data-cookie-reject]");
+const init = () => {
+  const cookie = document.querySelector("[data-cookie]");
+  const accept = cookie.querySelector("[data-cookie-accept]");
+  const reject = cookie.querySelector("[data-cookie-reject]");
 
-const showCookie = () => (cookie.style.display = "block");
-const hideCookie = () => (cookie.style.display = "none");
+  const showCookie = () => (cookie.style.display = "block");
+  const hideCookie = () => (cookie.style.display = "none");
 
-setTimeout(showCookie, 2000);
+  // console.log(accept, reject);
 
-console.log(accept, reject);
+  accept.addEventListener("click", () => {
+    hideCookie();
+    ls.set("cookies", true);
+  });
 
-accept.addEventListener("click", () => {
-  hideCookie();
-  setValue("cookies", true);
-});
+  reject.addEventListener("click", () => {
+    hideCookie();
+    ss.set("cookies", false);
+  });
 
-reject.addEventListener("click", () => {
-  hideCookie();
-  setValue("cookies", false);
-});
+  if (!cookie || ls.get("cookies") || ss.get("cookies") === false) {
+    return;
+  }
 
-const ls = window.localStorage;
-
-const setValue = (key, value) => {
-  ls.setItem(key, JSON.stringify(value));
+  setTimeout(showCookie, 2000);
 };
 
-// const getValue = (key) => {
-//   return JSON.parse(ls.getItem(key));
-// };
-
-// const removeItem = (key) => {
-//   ls.removeItem(key);
-// };
-
-// const empty = () => {
-//   ls.clear();
-// };
+if (ls.isSupported && ss.isSupported) {
+  init();
+}
