@@ -39,6 +39,7 @@ const init = () => {
   // });
 
   let state = {
+    drawing: false,
     start: {
       x: null,
       y: null,
@@ -50,7 +51,11 @@ const init = () => {
   };
 
   canvas.addEventListener("mousedown", ({ clientX, clientY }) => {
-    state = { ...state, start: { x: clientX - left, y: clientY - top } };
+    state = {
+      ...state,
+      drawing: true,
+      start: { x: clientX - left, y: clientY - top },
+    };
   });
 
   console.log(left, top);
@@ -58,10 +63,34 @@ const init = () => {
   canvas.addEventListener("mousemove", ({ clientX, clientY }) => {
     // console.log(clientX, clientY);
 
-    state = { ...state, end: { x: clientX - left, y: clientY - top } };
+    state = {
+      ...state,
+      end: { x: clientX - left, y: clientY - top },
+    };
 
-    console.log(state);
+    // console.log(state);
   });
+
+  canvas.addEventListener("mouseup", () => {
+    state = { ...state, drawing: false };
+  });
+
+  canvas.addEventListener("mouseleave", () => {
+    state = { ...state, drawing: false };
+  });
+
+  (function render() {
+    if (state.drawing) {
+      context.beginPath();
+      context.moveTo(state.start.x, state.start.y);
+      context.lineTo(state.end.x, state.end.y);
+      context.stroke();
+
+      state = { ...state, start: { ...state.end } };
+    }
+
+    window.requestAnimationFrame(render);
+  })();
 };
 
 if (window.HTMLCanvasElement) {
