@@ -3,13 +3,9 @@ import "../assets/css/style.css";
 const app = document.getElementById("app");
 app.innerHTML = `<h1>JavaScript HTML5 APIs</h1>`;
 
-console.log(window.localStorage);
-console.log(window.sessionStorage);
+const ls = window.localStorage;
 
-console.log(window.localStorage.constructor === Storage);
-console.log(window.sessionStorage.constructor === Storage);
+ls.setItem("cookies", "true");
 
-console.log(typeof Storage);
-
-console.log(typeof Storage === "function");
-console.log(!!(typeof Storage === "function" && window.localStorage));
+console.log(ls.getItem("cookies") === true);
+console.log(ls.getItem("cookies") === "true");
