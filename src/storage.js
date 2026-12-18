@@ -26,5 +26,12 @@ export const storage = (type) => {
     empty() {
       store.clear();
     },
+    onChange(key, fn) {
+      window.addEventListener("storage", (e) => {
+        if (key === e.key) {
+          fn(e);
+        }
+      });
+    },
   };
 };
