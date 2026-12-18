@@ -17,7 +17,26 @@ const init = () => {
     console.log(latitude, longitude);
   };
 
-  navigator.geolocation.getCurrentPosition(handleSuccess);
+  const handleError = (error) => {
+    console.log(error);
+
+    switch (error.code) {
+      case error.PERMISSION_DENIED:
+        console.log("You denied Geolocation, feel free to enable it again!");
+        break;
+      case error.POSITION_UNAVAILABLE:
+        console.log(error.message);
+        break;
+      case error.TIMEOUT:
+        console.log(error.message);
+        break;
+      default:
+        console.log("Unknown error!");
+        break;
+    }
+  };
+
+  navigator.geolocation.getCurrentPosition(handleSuccess, handleError);
 };
 
 if ("geolocation" in window.navigator) {
