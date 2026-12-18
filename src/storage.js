@@ -4,6 +4,9 @@ export const storage = (type) => {
 
   return {
     isSupported,
+    get value() {
+      return { ...store };
+    },
     set(key, value) {
       try {
         store.setItem(key, JSON.stringify(value));

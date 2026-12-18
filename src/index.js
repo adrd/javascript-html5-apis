@@ -55,3 +55,9 @@ if (ls.isSupported && ss.isSupported) {
 ls.onChange("cookies", (e) => {
   console.log(e);
 });
+
+console.log(ls.value);
+
+for (const key in ls.value) {
+  console.log(key);
+}
