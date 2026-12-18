@@ -42,7 +42,15 @@ const init = () => {
     enableHighAccuracy: true,
   };
 
-  navigator.geolocation.getCurrentPosition(handleSuccess, handleError, options);
+  const watcher = navigator.geolocation.watchPosition(
+    handleSuccess,
+    handleError,
+    options,
+  );
+
+  console.log(watcher);
+
+  setTimeout(() => navigator.geolocation.clearWatch(watcher), 5000);
 };
 
 if ("geolocation" in window.navigator) {
