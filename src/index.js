@@ -13,8 +13,8 @@ console.log(window.navigator.geolocation);
 
 const init = () => {
   const handleSuccess = ({ coords }) => {
-    const { latitude, longitude } = coords;
-    console.log(latitude, longitude);
+    const { latitude, longitude, accuracy } = coords;
+    console.log(latitude, longitude, accuracy);
   };
 
   const handleError = (error) => {
@@ -36,7 +36,13 @@ const init = () => {
     }
   };
 
-  navigator.geolocation.getCurrentPosition(handleSuccess, handleError);
+  const options = {
+    timeout: 1000,
+    maximumAge: 0,
+    enableHighAccuracy: true,
+  };
+
+  navigator.geolocation.getCurrentPosition(handleSuccess, handleError, options);
 };
 
 if ("geolocation" in window.navigator) {
