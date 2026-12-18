@@ -15,6 +15,17 @@ const init = () => {
   const handleSuccess = ({ coords }) => {
     const { latitude, longitude, accuracy } = coords;
     console.log(latitude, longitude, accuracy);
+
+    app.innerHTML += `
+      <p>Accuracy: ${accuracy}</p>
+      <iframe
+        width="600"
+        height="250"
+        frameborder="0"
+        src="https://maps.google.com/maps?q=${latitude},${longitude}&amp;z=14&amp;output=embed"
+      >
+      </iframe>
+    `;
   };
 
   const handleError = (error) => {
@@ -42,15 +53,7 @@ const init = () => {
     enableHighAccuracy: true,
   };
 
-  const watcher = navigator.geolocation.watchPosition(
-    handleSuccess,
-    handleError,
-    options,
-  );
-
-  console.log(watcher);
-
-  setTimeout(() => navigator.geolocation.clearWatch(watcher), 5000);
+  navigator.geolocation.getCurrentPosition(handleSuccess, handleError, options);
 };
 
 if ("geolocation" in window.navigator) {
