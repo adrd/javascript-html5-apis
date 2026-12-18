@@ -5,10 +5,20 @@ export const storage = (type) => {
   return {
     isSupported,
     set(key, value) {
-      store.setItem(key, JSON.stringify(value));
+      try {
+        store.setItem(key, JSON.stringify(value));
+      } catch (error) {
+        if (error instanceof DOMException) {
+          console.warn(error);
+        }
+      }
     },
     get(key) {
-      return JSON.parse(store.getItem(key));
+      try {
+        return JSON.parse(store.getItem(key));
+      } catch (error) {
+        console.warn(error);
+      }
     },
     remove(key) {
       store.removeItem(key);

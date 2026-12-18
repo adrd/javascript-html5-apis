@@ -49,3 +49,5 @@ const init = () => {
 if (ls.isSupported && ss.isSupported) {
   init();
 }
+
+ls.set("foo", new Array(12 * 1024 * 1024).join("-"));
